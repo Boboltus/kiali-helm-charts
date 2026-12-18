@@ -1,0 +1,12 @@
+name: "operator_kiali_cr_explicit_resources"
+description: "Verify Operator ClusterRole names the Kiali CR resources and their status subresources explicitly"
+yq_query: >
+  select(.kind == "ClusterRole")
+  | .rules[]
+  | select(.apiGroups[] == "kiali.io")
+  | .resources
+expected_result: |
+  - kialis
+  - ossmconsoles
+  - kialis/status
+  - ossmconsoles/status

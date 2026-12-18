@@ -5,7 +5,7 @@ helm_args:
   - "deployment.view_only_mode=false"
   - "--set"
   - "auth.strategy=anonymous"
-yq_query: "select(.kind == \"ClusterRole\") | {\"name\": .metadata.name, \"istioVerbs\": (.rules[] | select(.apiGroups[] | test(\"istio.io\")) | .verbs)}"
+yq_query: "select(.kind == \"ClusterRole\") | {\"name\": .metadata.name, \"istioVerbs\": ([.rules[] | select(.apiGroups[] | test(\"istio.io\")) | .verbs[]] | unique)} | select((.istioVerbs | length) > 0)"
 expected_result: |
   name: kiali
   istioVerbs:

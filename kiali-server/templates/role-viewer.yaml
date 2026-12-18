@@ -75,7 +75,6 @@ rules:
   - workloadentries
   - workloadgroups
   - envoyfilters
-  - proxyconfigs
   verbs:
   - get
   - list
@@ -94,6 +93,7 @@ rules:
   - extensions.istio.io
   resources:
   - wasmplugins
+  - trafficextensions
   verbs:
   - get
   - list

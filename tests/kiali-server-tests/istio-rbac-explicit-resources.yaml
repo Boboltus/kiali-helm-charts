@@ -8,7 +8,7 @@ helm_args:
 yq_query: >
   select(.kind == "Role" and .metadata.name == "kiali-viewer")
   | .rules[]
-  | select(.apiGroups | index("networking.istio.io"))
+  | select(.apiGroups[] == "networking.istio.io")
   | .resources
 expected_result: |
   - virtualservices
@@ -19,4 +19,3 @@ expected_result: |
   - workloadentries
   - workloadgroups
   - envoyfilters
-  - proxyconfigs

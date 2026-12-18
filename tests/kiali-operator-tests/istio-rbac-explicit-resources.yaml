@@ -6,7 +6,7 @@ helm_args:
 yq_query: >
   select(.kind == "ClusterRole")
   | .rules[]
-  | select(.apiGroups | index("networking.istio.io"))
+  | select(.apiGroups[] == "networking.istio.io")
   | .resources
 expected_result: |
   - virtualservices
@@ -17,4 +17,3 @@ expected_result: |
   - workloadentries
   - workloadgroups
   - envoyfilters
-  - proxyconfigs

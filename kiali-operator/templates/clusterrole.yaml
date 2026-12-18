@@ -95,7 +95,8 @@ rules:
   - watch
 - apiGroups: ["kiali.io"]
   resources:
-  - '*'
+  - kialis
+  - ossmconsoles
   verbs:
   - create
   - delete
@@ -104,6 +105,14 @@ rules:
   - patch
   - update
   - watch
+- apiGroups: ["kiali.io"]
+  resources:
+  - kialis/status
+  - ossmconsoles/status
+  verbs:
+  - get
+  - patch
+  - update
 - apiGroups: ["authorization.k8s.io"]
   resources:
   - selfsubjectaccessreviews
@@ -269,7 +278,6 @@ rules:
   - workloadentries
   - workloadgroups
   - envoyfilters
-  - proxyconfigs
   verbs:
   - get
   - list
@@ -298,6 +306,7 @@ rules:
   - extensions.istio.io
   resources:
   - wasmplugins
+  - trafficextensions
   verbs:
   - get
   - list
